@@ -112,3 +112,15 @@ function setup() {
     // Clear search bar when using selector for clarity
     searchBar.value = "";
   });
+
+  // 7. Footer
+  const footer = document.createElement("footer");
+  footer.innerHTML = `<hr><p>Data provided by <a href="https://www.tvmaze.com/" target="_blank">TVMaze.com</a></p>`;
+  rootElem.appendChild(footer);
+}
+
+function formatCode(s, n) {
+  return `S${String(s).padStart(2, "0")}E${String(n).padStart(2, "0")}`;
+}
+
+window.onload = setup;
