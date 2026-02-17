@@ -29,7 +29,12 @@ function setup() {
   defaultOption.textContent = "Show all episodes";
   episodeSelect.appendChild(defaultOption);
 
-  
+  // Populate dropdown with episodes
+  allEpisodes.forEach((ep) => {
+    const option = document.createElement("option");
+    option.value = ep.id; // Using ID to uniquely identify
+    option.textContent = `${formatCode(ep.season, ep.number)} - ${ep.name}`;
+    episodeSelect.appendChild(option);
   });
 
   // 3. Create a container for the episode cards
