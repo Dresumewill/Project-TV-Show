@@ -3,12 +3,15 @@
  */
 
 function setup() {
-  const rootElem = document.getElementById("root");
-  
-  // 1. Get all episodes (Assumes getAllEpisodes() is available in your global scope)
   const allEpisodes = getAllEpisodes();
+  const rootElem = document.getElementById("root");
 
-  // Create Search Control
+  // 1. Create and add a header/title
+  const header = document.createElement("header");
+  header.innerHTML = "<h1>TV Show Episodes</h1>";
+  rootElem.appendChild(header);
+
+  // 2. Create Search Control
   const searchWrapper = document.createElement("div");
   searchWrapper.id = "search-wrapper";
 
@@ -24,11 +27,6 @@ function setup() {
   searchWrapper.append(searchBar, countDisplay);
   rootElem.appendChild(searchWrapper);
 
-  // 2. Create and add a header/title
-  const header = document.createElement("header");
-  header.innerHTML = "<h1>TV Show Episodes</h1>";
-  rootElem.appendChild(header);
-
   // 3. Create a container for the episode cards
   const episodesContainer = document.createElement("section");
   episodesContainer.id = "episodes-container";
@@ -38,10 +36,53 @@ function setup() {
   episodesContainer.style.justifyContent = "center";
   rootElem.appendChild(episodesContainer);
 
-  // 4. Render all episodes
-  makePageForEpisodes(allEpisodes, episodesContainer);
+  /**
+   * Render function (Logic to draw cards)
+   */
+  function renderEpisodes(episodeList) {
+    episodesContainer.innerHTML = ""; // Clear existing cards
+    
+    // Update live counter (Requirement: Displaying X/Y episodes)
+    countDisplay.innerText = `Displaying ${episodeList.length}/${allEpisodes.length} episodes`;
 
-  // 5. Add TVMaze Footer (Requirement 4)
+    episodeList.forEach((episode) => {
+      const episodeCode = formatCode(episode.season, episode.number);
+      const card = document.createElement("article");
+      card.className = "episode-card";
+      
+      card.innerHTML = `
+        <h3>${episode.name} - ${episodeCode}</h3>
+        <img src="${episode.image ? episode.image.medium : ''}" alt="${episode.name}">
+        <div class="summary-text">
+          ${episode.summary}
+        </div>
+        <p><a href="${episode.url}" target="_blank">View on TVMaze.com</a></p>
+      `;
+      episodesContainer.appendChild(card);
+    });
+  }
+
+  // 4. Initial Render
+  renderEpisodes(allEpisodes);
+
+  // 5. Search Logic
+  searchBar.addEventListener("input", (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    const filteredEpisodes = allEpisodes.filter((episode) => {
+      const episodeCode = formatCode(episode.season, episode.number).toLowerCase();
+      // Searches Name, Summary, and Episode Code
+      return (
+        episode.name.toLowerCase().includes(searchTerm) || 
+        episode.summary.toLowerCase().includes(searchTerm) ||
+        episodeCode.includes(searchTerm)
+      );
+    });
+
+    renderEpisodes(filteredEpisodes);
+  });
+
+  // 6. Footer
   const footer = document.createElement("footer");
   footer.innerHTML = `
     <hr>
@@ -50,7 +91,45 @@ function setup() {
   rootElem.appendChild(footer);
 }
 
-function makePageForEpisodes(episodeList, container) {
+/**
+ * Utility: format code to S01E01
+ */
+function formatCode(s, n) {
+  return `S${String(s).padStart(2, "0")}E${String(n).padStart(2, "0")}`;
+}
+
+window.onload = setup;
+
+  /* 4. Render all episodes
+  makePageForEpisodes(allEpisodes, episodesContainer, countDisplay, allEpisodes.length);
+
+  // 5. Search Event Listener
+  searchBar.addEventListener("input", (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    const filteredEpisodes = allEpisodes.filter((episode) => {
+      const episodeCode = formatCode(episode.season, episode.number).toLowerCase();
+      return (
+        episode.name.toLowerCase().includes(searchTerm) || 
+        episode.summary.toLowerCase().includes(searchTerm) ||
+        episodeCode.includes(searchTerm)
+      );
+    });
+
+    renderEpisodes(filteredEpisodes, episodesContainer, countDisplay, allEpisodes.length);
+  });
+
+  // 6. Add TVMaze Footer (Requirement 4)
+  const footer = document.createElement("footer");
+  footer.innerHTML = `
+    <hr>
+    <p>Data provided by <a href="https://www.tvmaze.com/" target="_blank">TVMaze.com</a></p>
+  `;
+  rootElem.appendChild(footer);
+}
+
+function makePageForEpisodes(episodeList, container, countDisplay, totalCount) {
+  container.innerHTML = ""; 
   episodeList.forEach((episode) => {
     // Requirement 3: Combine season and episode into code (e.g. S02E07)
     const episodeCode = `S${String(episode.season).padStart(2, "0")}E${String(episode.number).padStart(2, "0")}`;
@@ -72,7 +151,11 @@ function makePageForEpisodes(episodeList, container) {
   });
 }
 
-window.onload = setup;
+function formatCode(s, n) {
+  return `S${String(s).padStart(2, "0")}E${String(n).padStart(2, "0")}`;
+}
+
+window.onload = setup; */
 
 /* function setup() {
   const root = document.getElementById("root");
