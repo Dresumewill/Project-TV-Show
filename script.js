@@ -8,6 +8,22 @@ function setup() {
   // 1. Get all episodes (Assumes getAllEpisodes() is available in your global scope)
   const allEpisodes = getAllEpisodes();
 
+  // Create Search Control
+  const searchWrapper = document.createElement("div");
+  searchWrapper.id = "search-wrapper";
+
+  const searchBar = document.createElement("input");
+  searchBar.id = "episode-search";
+  searchBar.type = "text";
+  searchBar.placeholder = "Search episodes...";
+
+  const countDisplay = document.createElement("span");
+  countDisplay.id = "count-display";
+  countDisplay.style.marginLeft = "15px";
+
+  searchWrapper.append(searchBar, countDisplay);
+  rootElem.appendChild(searchWrapper);
+
   // 2. Create and add a header/title
   const header = document.createElement("header");
   header.innerHTML = "<h1>TV Show Episodes</h1>";
