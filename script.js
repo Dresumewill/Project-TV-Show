@@ -49,3 +49,35 @@ function setup() {
 
   controlsWrapper.append(episodeSelect, searchBar, countDisplay);
   rootElem.appendChild(controlsWrapper);
+
+  // 3. Episodes Container
+  const episodesContainer = document.createElement("section");
+  episodesContainer.id = "episodes-container";
+  episodesContainer.style.display = "flex";
+  episodesContainer.style.flexWrap = "wrap";
+  episodesContainer.style.gap = "20px";
+  episodesContainer.style.justifyContent = "center";
+  rootElem.appendChild(episodesContainer);
+
+  /**
+   * Render function
+   */
+  function renderEpisodes(episodeList) {
+    episodesContainer.innerHTML = "";
+    countDisplay.innerText = `Displaying ${episodeList.length}/${allEpisodes.length} episodes`;
+
+    episodeList.forEach((episode) => {
+      const episodeCode = formatCode(episode.season, episode.number);
+      const card = document.createElement("article");
+      card.className = "episode-card";
+      card.id = `episode-${episode.id}`; // Useful for direct navigation
+      
+      card.innerHTML = `
+        <h3>${episode.name} - ${episodeCode}</h3>
+        <img src="${episode.image ? episode.image.medium : ''}" alt="${episode.name}">
+        <div class="summary-text">${episode.summary}</div>
+        <p><a href="${episode.url}" target="_blank">View on TVMaze.com</a></p>
+      `;
+      episodesContainer.appendChild(card);
+    });
+  }
