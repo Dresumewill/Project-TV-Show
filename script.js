@@ -18,7 +18,12 @@ function setup() {
   controlsWrapper.style.alignItems = "center";
   controlsWrapper.style.gap = "15px";
   controlsWrapper.style.marginBottom = "20px";
+
+  // Episode Selector (Dropdown)
+  const episodeSelect = document.createElement("select");
+  episodeSelect.id = "episode-select";
   
+ 
   });
 
   // 3. Create a container for the episode cards
