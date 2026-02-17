@@ -1,4 +1,64 @@
+/**
+ * Level 100 - TV Show Episode Display
+ */
+
 function setup() {
+  const rootElem = document.getElementById("root");
+  
+  // 1. Get all episodes (Assumes getAllEpisodes() is available in your global scope)
+  const allEpisodes = getAllEpisodes();
+
+  // 2. Create and add a header/title
+  const header = document.createElement("header");
+  header.innerHTML = "<h1>TV Show Episodes</h1>";
+  rootElem.appendChild(header);
+
+  // 3. Create a container for the episode cards
+  const episodesContainer = document.createElement("section");
+  episodesContainer.id = "episodes-container";
+  episodesContainer.style.display = "flex";
+  episodesContainer.style.flexWrap = "wrap";
+  episodesContainer.style.gap = "20px";
+  episodesContainer.style.justifyContent = "center";
+  rootElem.appendChild(episodesContainer);
+
+  // 4. Render all episodes
+  makePageForEpisodes(allEpisodes, episodesContainer);
+
+  // 5. Add TVMaze Footer (Requirement 4)
+  const footer = document.createElement("footer");
+  footer.innerHTML = `
+    <hr>
+    <p>Data provided by <a href="https://www.tvmaze.com/" target="_blank">TVMaze.com</a></p>
+  `;
+  rootElem.appendChild(footer);
+}
+
+function makePageForEpisodes(episodeList, container) {
+  episodeList.forEach((episode) => {
+    // Requirement 3: Combine season and episode into code (e.g. S02E07)
+    const episodeCode = `S${String(episode.season).padStart(2, "0")}E${String(episode.number).padStart(2, "0")}`;
+
+    // Create the card element
+    const episodeCard = document.createElement("article");
+    episodeCard.className = "episode-card";
+    
+    // Requirement 2: Display name, code, image, and summary
+    episodeCard.innerHTML = `
+      <h3>${episode.name} - ${episodeCode}</h3>
+      <img src="${episode.image ? episode.image.medium : ''}" alt="Thumbnail for ${episode.name}">
+      <div class="summary-text">
+        ${episode.summary}
+      </div>
+    `;
+
+    container.appendChild(episodeCard);
+  });
+}
+
+window.onload = setup;
+
+/* function setup() {
   const root = document.getElementById("root");
 
   // Get all episodes from provided file
@@ -101,4 +161,4 @@ function formatEpisodeCode(season, number) {
 }
 
 
-window.onload = setup;
+window.onload = setup; */
