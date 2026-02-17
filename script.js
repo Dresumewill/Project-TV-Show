@@ -81,3 +81,20 @@ function setup() {
       episodesContainer.appendChild(card);
     });
   }
+
+   // 4. Initial Render
+  renderEpisodes(allEpisodes);
+
+  // 5. Search Logic
+  searchBar.addEventListener("input", (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const filtered = allEpisodes.filter((ep) => {
+      return (
+        ep.name.toLowerCase().includes(searchTerm) || 
+        ep.summary.toLowerCase().includes(searchTerm)
+      );
+    });
+    // Reset selector to "Show all" when searching
+    episodeSelect.value = "ALL"; 
+    renderEpisodes(filtered);
+  });
