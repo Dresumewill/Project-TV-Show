@@ -11,21 +11,15 @@ function setup() {
   header.innerHTML = "<h1>TV Show Episodes</h1>";
   rootElem.appendChild(header);
 
-  // 2. Create Search Control
-  const searchWrapper = document.createElement("div");
-  searchWrapper.id = "search-wrapper";
-
-  const searchBar = document.createElement("input");
-  searchBar.id = "episode-search";
-  searchBar.type = "text";
-  searchBar.placeholder = "Search episodes...";
-
-  const countDisplay = document.createElement("span");
-  countDisplay.id = "count-display";
-  countDisplay.style.marginLeft = "15px";
-
-  searchWrapper.append(searchBar, countDisplay);
-  rootElem.appendChild(searchWrapper);
+  // 2. Control Panel (Search + Select)
+  const controlsWrapper = document.createElement("div");
+  controlsWrapper.id = "controls-wrapper";
+  controlsWrapper.style.display = "flex";
+  controlsWrapper.style.alignItems = "center";
+  controlsWrapper.style.gap = "15px";
+  controlsWrapper.style.marginBottom = "20px";
+  
+  });
 
   // 3. Create a container for the episode cards
   const episodesContainer = document.createElement("section");
