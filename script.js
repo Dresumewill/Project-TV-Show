@@ -98,3 +98,17 @@ function setup() {
     episodeSelect.value = "ALL"; 
     renderEpisodes(filtered);
   });
+
+  // 6. Selector Logic
+  episodeSelect.addEventListener("change", (e) => {
+    const selectedId = e.target.value;
+    
+    if (selectedId === "ALL") {
+      renderEpisodes(allEpisodes);
+    } else {
+      const selectedEpisode = allEpisodes.filter(ep => ep.id == selectedId);
+      renderEpisodes(selectedEpisode);
+    }
+    // Clear search bar when using selector for clarity
+    searchBar.value = "";
+  });
