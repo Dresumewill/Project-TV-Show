@@ -22,8 +22,14 @@ function setup() {
   // Episode Selector (Dropdown)
   const episodeSelect = document.createElement("select");
   episodeSelect.id = "episode-select";
+
+   // Add "Show all" option
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "ALL";
+  defaultOption.textContent = "Show all episodes";
+  episodeSelect.appendChild(defaultOption);
+
   
- 
   });
 
   // 3. Create a container for the episode cards
