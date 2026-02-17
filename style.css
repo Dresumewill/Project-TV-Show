@@ -1,4 +1,23 @@
-#root {
+.episode-card {
+  width: 300px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.episode-card img {
+  max-width: 100%;
+  height: auto;
+}
+
+.summary-text {
+  text-align: left;
+  font-size: 0.9em;
+}
+
+/* #root {
   color: burlywood;
   background: linear-gradient(#4e4e4e, #482929);
 }
@@ -23,3 +42,16 @@
 .summary {
   font-size: 0.9rem;
 }
+
+#searchBar {
+  margin-top: 5px;
+}
+
+#searchBar {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+} */
