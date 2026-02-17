@@ -36,3 +36,16 @@ function setup() {
     option.textContent = `${formatCode(ep.season, ep.number)} - ${ep.name}`;
     episodeSelect.appendChild(option);
   });
+
+  // Search Bar
+  const searchBar = document.createElement("input");
+  searchBar.id = "episode-search";
+  searchBar.type = "text";
+  searchBar.placeholder = "Search episodes...";
+
+  // Counter
+  const countDisplay = document.createElement("span");
+  countDisplay.id = "count-display";
+
+  controlsWrapper.append(episodeSelect, searchBar, countDisplay);
+  rootElem.appendChild(controlsWrapper);
