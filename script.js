@@ -37,7 +37,20 @@ function setup() {
     episodeSelect.appendChild(option);
   });
 
-  // 3. Create a container for the episode cards
+  // Search Bar
+  const searchBar = document.createElement("input");
+  searchBar.id = "episode-search";
+  searchBar.type = "text";
+  searchBar.placeholder = "Search episodes...";
+
+  // Counter
+  const countDisplay = document.createElement("span");
+  countDisplay.id = "count-display";
+
+  controlsWrapper.append(episodeSelect, searchBar, countDisplay);
+  rootElem.appendChild(controlsWrapper);
+
+  // 3. Episodes Container
   const episodesContainer = document.createElement("section");
   episodesContainer.id = "episodes-container";
   episodesContainer.style.display = "flex";
@@ -45,7 +58,7 @@ function setup() {
   episodesContainer.style.gap = "20px";
   episodesContainer.style.justifyContent = "center";
   rootElem.appendChild(episodesContainer);
-
+  
   /**
    * Render function (Logic to draw cards)
    */
